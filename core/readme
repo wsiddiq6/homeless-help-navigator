@@ -1,0 +1,58 @@
+ C++ domain logic (patterns, rules, services, models)
+
+Video Walkthrough (Deliverable 2):
+https://www.youtube.com/watch?v=Hkge9WQ7SWA
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Deliverable 3 (Final Submission)
+
+HomelessHelpNavigator — Build & Run (Windows)
+
+Requirements:
+- Windows
+- Qt 6 installed with MinGW kit
+- MinGW compiler
+- Command Prompt (cmd) — do NOT use PowerShell
+
+Steps:
+
+1) Open Command Prompt (cmd).
+
+2) Set up the environment (run once per terminal session):
+   set QMAKESPEC=<Qt_install_dir>\mingw_64\mkspecs\win32-g++
+   set PATH=<MinGW_install_dir>\bin;<Qt_install_dir>\mingw_64\bin;%PATH%
+
+   Example:
+   <Qt_install_dir> = C:\Qt\6.x.x
+   <MinGW_install_dir> = C:\Qt\Tools\mingwxxxx_64
+
+3) Navigate to the project root (folder containing ProjectTemplate.pro):
+   cd <project_root>
+
+4) Configure and build:
+   rmdir /s /q build
+   mkdir build
+   cd build
+   qmake ..\ProjectTemplate.pro
+   mingw32-make -j
+
+5) Run the application:
+   cd release
+   ProjectTemplate.exe
+
+Rebuilding:
+- After editing .cpp/.h files:
+  mingw32-make -j
+
+- After editing the .pro file:
+  qmake ..\ProjectTemplate.pro
+  mingw32-make -j
+
+Notes:
+- The executable is created in build\release\
+- The build\ folder should not be committed to Git
+- Qt Creator users can open ProjectTemplate.pro and click Build → Run
+
+
+Final Submission Video Demo:
+https://www.youtube.com/watch?v=yRm3eR8fY1Q
+
